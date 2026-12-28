@@ -3,7 +3,100 @@
 A weekly scan of new and exciting papers, synthesized for your easy digestion. Just drop a paper in
 slack or email it to me as a suggestion and it will get in here.
 
-Sourced from: `#interesting_papers` `#interesting-papers_evolution` `#immune_mpra` `#joint-jax-yale` `#longevity-consortium` `#zoonomia-p` `#talks` `#xspecies-modeling` `#ukbb_crispri` `#evo_3utr` `lab DM` `discovered`
+Sourced from: `#interesting_papers` `#interesting-papers_evolution` `#immune_mpra` `#joint-jax-yale` `#longevity-consortium` `#zoonomia-p` `#talks` `#xspecies-modeling` `#ukbb_crispri` `#evo_3utr` `#scmpra` `lab DM` `discovered`
+
+---
+
+## Week of 2026-12-27
+
+1. **iDESC: identifying differential expression in single-cell RNA sequencing data with multiple subjects** (first: Liu; senior: Yan; *BMC Bioinformatics*, 22 August 2023).
+   - The problem it names applies to any single-cell assay with replicates: when cells come from several subjects or replicates, **the subject effect is the largest source of variation**, and a test that pools cells as if they were independent is confounded by it.
+   - The model is a **zero-inflated negative binomial mixed model**. The subject is a **random effect** on the log-mean, so cells from the same subject are no longer counted as independent evidence.
+   - **Dropout is modeled as a function of expression level**, with information pooled across genes, instead of being treated as a fixed nuisance rate.
+   - In simulations it shows **well-controlled type I error and higher power** than eleven other differential-expression methods.
+   - On three real datasets from the same tissue and disease, its calls were the **most consistent between datasets**.
+   - A correction to this article was published in October 2023, so read the corrected version.
+   - **Why it matters here:** single-cell MPRA has the same structure, cells nested in replicates, so cell-level tests need the replicate modeled. This is a mixed-model option to weigh against pseudobulk for the scMPRA analysis, and its authors are at Yale.
+   - Figure not attached: the publisher's site was down when this digest was built. Re-check next run.
+   Shared `#scmpra`.
+   https://doi.org/10.1186/s12859-023-05432-8
+
+2. **Functional mapping of noncoding regulatory variants prioritizes candidate genes associated with chronic obstructive pulmonary disease** (first: Wang; senior: Gu; *bioRxiv*, 27 December 2026).
+   - An MPRA of COPD-associated variants that tests **enhancer and promoter variants side by side**, and finds **310 significant enhancer variants and 53 significant promoter variants** tied to 50 protein-coding genes.
+   - The two classes break different sequence features. **Enhancer variants** mostly alter **AP-1/ATF, ETS, GLIS2 and TEAD** motifs. **Promoter variants** hit **GC-rich motifs**, and some disrupt core promoter elements such as the **initiator**.
+   - The gene sets barely overlap: **37 of the 50 promoter-linked genes (74%)** had no enhancer-linked variant. Screening only enhancers would have missed them.
+   - One endogenous check: **CRISPRi of an enhancer lowered NTN4 expression**.
+   - 13 of the 50 genes were differentially expressed in inflamed cell states from COPD patients.
+   - **Why it matters here:** a direct argument for keeping promoter variants in variant libraries, which bears on the design of the immune MPRA and the UKBB follow-up work. The abstract does not say which cell type the assay ran in or how significance was corrected, so check both before citing the counts.
+   - Figure not yet rendered on bioRxiv (posted today). Re-check next run.
+   Discovered.
+   https://www.biorxiv.org/content/10.64898/2026.12.17.773522v1
+
+3. **Systematic identification of cell-specific transcription factor activity and binding site mapping in 1644 human ENCODE chromatin accessibility datasets** (first: Shigaki; senior: Beer; *bioRxiv*, 22 December 2026).
+   - Addresses the gap between predicting that an element is active and saying **which binding sites inside it do the work**.
+   - **gkmPWM** is a new algorithm that pulls transcription factor binding sites out of sequence models trained on regulatory DNA.
+   - Models were trained on the **full ENCODE 4 chromatin accessibility and TF ChIP-seq set** (1,644 accessibility datasets).
+   - The comparison is the interesting claim: **gkm-SVM and deep networks reach comparable accuracy**, which the authors read as most TF cooperativity depending **only weakly on spacing and orientation** of sites.
+   - A **gkm-DNN hybrid** does better than either alone.
+   - The output is a **nucleotide-resolution, genome-wide map of predicted binding sites** across all ENCODE samples.
+   - **Why it matters here:** a ready annotation layer for interpreting MPRA hits and for motif-level checks on designed sequences in `malinois-coda`. The weak-spacing claim is worth testing against the lab's own synthetic element data, where spacing can be varied directly.
+   - Figure not yet rendered on bioRxiv. Re-check next run.
+   Discovered.
+   https://www.biorxiv.org/content/10.64898/2026.12.20.770038v1
+
+4. **Decoding context-dependent regulatory landscapes across cells, tissues and species** (first: Zeng; senior: Qiu; *bioRxiv*, 21 December 2026).
+   - Asks how one variant acts in different cells of a developing organism, when most of those cells have **RNA measured but not chromatin**.
+   - **ACESO** is a sequence model that learns cell states from chromatin accessibility and then **infers them from RNA profiles**, so variant effects can be predicted where accessibility was never measured.
+   - Trained on **2,038,905 nuclei from 19 fetal and adult organs**.
+   - Applied to **228,635 imaged cells of a human fetal heart**, predicted eQTL responses followed cardiac anatomy and placed trait-associated variants in distinct compartments.
+   - The cross-species result: **conserved lineage programs do not guarantee conserved variant effects**; local sequence context drives the difference.
+   - Comes with **Epione**, a toolkit that unifies 24 chromatin tools and adds eight methods for sparse single-cell data.
+   - **Why it matters here:** relevant to the cross-species modeling work and to any plan to score variants in cell types the lab cannot assay. The abstract gives no benchmark against measured variant effects such as MPRA, so the accuracy of the variant predictions is the thing to look for in the full text.
+   - Figure not yet rendered on bioRxiv. Re-check next run.
+   Discovered.
+   https://www.biorxiv.org/content/10.64898/2026.12.21.775554v1
+
+5. **Pervasive cryptic selection in the human noncoding genome** (first: Ramesh; senior: Lohmueller; *bioRxiv*, revised 20 December 2026; first posted 10 June 2026).
+   - Challenges the working assumption that **sites outside conserved sequence are neutral**. If function turns over between lineages, sites can be constrained in humans and still look unconserved across the phylogeny.
+   - The authors build a **statistical test for this hidden negative selection** from human polymorphism data, using the site frequency spectrum.
+   - Simulations show the power depends on the **fraction of mutations under cryptic selection, the amount of sequence tested and the sample size**.
+   - In 1000 Genomes data, putatively functional noncoding regions show the signal **even after removing the 70% most conserved sites**, with correction for local genomic covariates.
+   - Their estimate is that mutations in **7 to 17% of the human genome** are under negative selection, against the usual figure of about 5% from comparative genomics.
+   - **Why it matters here:** it questions the neutral reference sets used in selection scans, which is a live issue for DeepSweep and the 3' UTR evolution work, and it supports using functional data over conservation alone to define constraint.
+   Discovered.
+   https://www.biorxiv.org/content/10.64898/2026.06.09.731256v2
+   ![fig](https://www.biorxiv.org/content/biorxiv/early/2026/12/20/2026.06.09.731256/F1.large.jpg)
+
+6. **Dispersed transcription initiation occurs within individual promoters** (first: Olanrewaju; senior: Duttke; *bioRxiv*, 20 December 2026).
+   - Most vertebrate promoters show **dispersed initiation**: many start sites spread over **40 to 150 nucleotides**, in contrast to focused initiation at one or a few sites.
+   - That picture came from bulk data, so it could have been an **average of different focused start sites in different cells or on different alleles**.
+   - The authors separate these with **haploid cells, diploid F1 hybrids, sex chromosome analysis and modeling**.
+   - The result is that **dispersed initiation happens within a single promoter copy**. It is a real mode of initiation and not an artifact of pooling.
+   - **Why it matters here:** promoter models and synthetic promoter designs should treat the spread of start sites as a property of the sequence itself. It also matters for reading CAGE-style predictions at promoter variants.
+   Discovered.
+   https://www.biorxiv.org/content/10.64898/2026.12.18.774012v1
+   ![fig](https://www.biorxiv.org/content/biorxiv/early/2026/12/20/2026.12.18.774012/F1.large.jpg)
+
+7. **High-resolution map of TAFAZZIN variant effects utilizing pooled CRISPR-Prime technology** (first: Serio Carrero; senior: Moffat; *bioRxiv*, 23 December 2026).
+   - A **pooled saturation prime editing** screen of TAFAZZIN, the Barth syndrome gene, started on the catalytic exon and then extended to the remaining ten exons.
+   - Gives **fitness measurements for 4,055 variants** at the endogenous locus, with a proliferation readout.
+   - Scores separate expected loss-of-function from synonymous variants and correlate with clinical annotations and computational predictors.
+   - The scores are converted by probabilistic modeling into **ACMG/AMP functional evidence strengths (BS3/PS3)**, which is the step that makes a screen usable for variant classification.
+   - Two controls worth noting: effects of 727 exon 2 variants were **largely suppressed by inhibiting ABHD18**, a known suppressor, and the results **correlate with a homology-directed repair screen** of the same gene.
+   - **Why it matters here:** a worked example of taking a pooled endogenous variant screen all the way to calibrated clinical evidence, which is the path noncoding assays still lack.
+   - Figure not yet rendered on bioRxiv. Re-check next run.
+   Discovered.
+   https://www.biorxiv.org/content/10.64898/2026.12.22.776078v1
+
+8. **Upstream AUGs tune translation efficiency in Toxoplasma** (first: Peters; senior: Lourido; *Molecular Cell*, 24 December 2026).
+   - Apicomplexan parasites have unusually long 5' UTRs. Ribosome profiling of *Toxoplasma gondii* shows translation efficiency is **set largely by 5' UTR features and tuned by the number of upstream AUGs**.
+   - Ribosomes assemble on upstream AUGs widely but **seldom translate the upstream open reading frames**.
+   - The rules were confirmed with an **MPRA of more than 30,000 synthetic 5' UTRs** in the parasite.
+   - A model trained on the MPRA **predicted the translation efficiency of newly designed 5' UTRs**.
+   - **Why it matters here:** a clean design-test-predict loop for UTR function with an MPRA in a non-model organism, useful as a methods reference for the lab's UTR projects.
+   - Figure not attached: the journal page was not checked for a usable figure this run.
+   Discovered.
+   https://doi.org/10.1016/j.molcel.2026.12.005
 
 ---
 
